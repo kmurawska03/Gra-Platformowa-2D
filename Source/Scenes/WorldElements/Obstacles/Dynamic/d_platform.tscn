@@ -1,0 +1,44 @@
+[gd_scene load_steps=8 format=3 uid="uid://dir6okaucjtyo"]
+
+[ext_resource type="PackedScene" uid="uid://0adgpdbvosby" path="res://Scenes/WorldElements/Obstacles/Dynamic/collision_object.tscn" id="1_1omuj"]
+[ext_resource type="Texture2D" uid="uid://chsluj6awndvl" path="res://Assets/Sheets/WallSheet.png" id="2_jqpik"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_leytc"]
+atlas = ExtResource("2_jqpik")
+region = Rect2(0, 600, 600, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jqpik"]
+atlas = ExtResource("2_jqpik")
+region = Rect2(0, 1000, 600, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jqpik"]
+size = Vector2(400, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_leytc"]
+size = Vector2(400, 200)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1dq8g"]
+radius = 80.0
+height = 340.0
+
+[node name="Platform" instance=ExtResource("1_1omuj")]
+
+[node name="Sprite" parent="." index="0"]
+texture = SubResource("AtlasTexture_leytc")
+
+[node name="Sprite2" type="Sprite2D" parent="Sprite" index="0"]
+position = Vector2(0, 200)
+texture = SubResource("AtlasTexture_jqpik")
+
+[node name="Collision" parent="." index="1"]
+position = Vector2(0, 100)
+shape = SubResource("RectangleShape2D_jqpik")
+
+[node name="Collision" parent="CollisionDetection" index="0"]
+position = Vector2(0, 100)
+shape = SubResource("RectangleShape2D_leytc")
+
+[node name="Circle" parent="LightDetection" index="0"]
+position = Vector2(0, 100)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_1dq8g")

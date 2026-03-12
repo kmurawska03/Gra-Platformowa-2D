@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://dywfppviomwti"]
+
+[ext_resource type="FontFile" uid="uid://61p3plx6sy5a" path="res://Assets/Fonts/cour.ttf" id="1_67d5s"]
+[ext_resource type="Script" uid="uid://c4tc8ephl6rap" path="res://Scripts/Util/CustomText.cs" id="2_qhjns"]
+
+[node name="CustomText" type="RichTextLabel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1755.0
+offset_bottom = -985.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.609541, 0.486027, 0.385066, 1)
+theme_override_colors/font_outline_color = Color(0.607843, 0.486275, 0.384314, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/normal_font = ExtResource("1_67d5s")
+theme_override_font_sizes/normal_font_size = 36
+text = "TEXT
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_qhjns")

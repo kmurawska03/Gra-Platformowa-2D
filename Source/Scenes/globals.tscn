@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bgjnk4c3rslmx"]
+
+[ext_resource type="Script" uid="uid://csq8k48y787qc" path="res://Scripts/Util/Global.cs" id="1_uq25s"]
+
+[node name="Globals" type="Node2D"]
+script = ExtResource("1_uq25s")

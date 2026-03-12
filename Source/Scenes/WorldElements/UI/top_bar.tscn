@@ -1,0 +1,96 @@
+[gd_scene load_steps=4 format=3 uid="uid://bfeju470hmagi"]
+
+[ext_resource type="FontFile" uid="uid://61p3plx6sy5a" path="res://Assets/Fonts/cour.ttf" id="1_8tfcw"]
+[ext_resource type="Script" uid="uid://bpswqpufoxcyd" path="res://Scripts/Mechanics/TopBar.cs" id="1_cklkq"]
+[ext_resource type="Script" uid="uid://dd12bhobjrjeq" path="res://Scripts/Mechanics/CustomTimer.cs" id="3_iy5nb"]
+
+[node name="TopBar" type="Control"]
+z_index = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_cklkq")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 150.0
+offset_right = 1800.0
+offset_bottom = 70.0
+color = Color(0, 0, 0, 1)
+
+[node name="Bar Box" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 150.0
+offset_right = 1800.0
+offset_bottom = 70.0
+alignment = 1
+
+[node name="Color Box" type="HBoxContainer" parent="Bar Box"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Label" type="RichTextLabel" parent="Bar Box/Color Box"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/normal_font = ExtResource("1_8tfcw")
+theme_override_font_sizes/normal_font_size = 24
+text = "Flame color:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorLabel" type="RichTextLabel" parent="Bar Box/Color Box"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/normal_font = ExtResource("1_8tfcw")
+theme_override_font_sizes/normal_font_size = 24
+text = "R:0  G:0  B:0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="Bar Box/Color Box"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Bar Box"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+color = Color(0.118581, 0.118581, 0.118581, 1)
+
+[node name="TimerLabel" type="RichTextLabel" parent="Bar Box/ColorRect"]
+layout_mode = 0
+offset_right = 380.0
+offset_bottom = 70.0
+theme_override_colors/default_color = Color(0.813974, 0.717796, 0.517963, 1)
+theme_override_colors/font_outline_color = Color(0.815686, 0.717647, 0.517647, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/normal_font = ExtResource("1_8tfcw")
+theme_override_font_sizes/normal_font_size = 50
+text = "0:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_iy5nb")
+
+[node name="Timer" type="Timer" parent="Bar Box/ColorRect/TimerLabel"]
+
+[node name="Help" type="RichTextLabel" parent="Bar Box"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/normal_font = ExtResource("1_8tfcw")
+theme_override_font_sizes/normal_font_size = 24
+text = "Interact: X, Flame off: X, Pause: X"
+horizontal_alignment = 1
+vertical_alignment = 1

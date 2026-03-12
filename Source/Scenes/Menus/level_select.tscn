@@ -1,0 +1,63 @@
+[gd_scene load_steps=6 format=3 uid="uid://du3fp26ywak0"]
+
+[ext_resource type="Script" uid="uid://bo17ffwxql8rt" path="res://Scripts/Menus/LevelSelect.cs" id="1_37jrt"]
+[ext_resource type="PackedScene" uid="uid://bwtwjpg0nif17" path="res://Scenes/Menus/Elements/menu_background.tscn" id="2_leldv"]
+[ext_resource type="FontFile" uid="uid://61p3plx6sy5a" path="res://Assets/Fonts/cour.ttf" id="3_8wugl"]
+[ext_resource type="PackedScene" uid="uid://df8k7hiee8ivw" path="res://Scenes/Menus/Elements/menu_9rec.tscn" id="4_hihw3"]
+[ext_resource type="PackedScene" uid="uid://bpdvmnvfqdllw" path="res://Scenes/Menus/Elements/Buttons/Long/bl_change_scene.tscn" id="6_hihw3"]
+
+[node name="Level Select" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_37jrt")
+
+[node name="MenuBackground" parent="." instance=ExtResource("2_leldv")]
+layout_mode = 1
+
+[node name="Title" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 448.0
+offset_top = 16.0
+offset_right = 1472.0
+offset_bottom = 208.0
+theme_override_colors/default_color = Color(0.526265, 0.389997, 0.308578, 1)
+theme_override_colors/font_outline_color = Color(0.52549, 0.388235, 0.309804, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/normal_font = ExtResource("3_8wugl")
+theme_override_font_sizes/normal_font_size = 100
+text = "SELECT LEVEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Menu9Rect" parent="." instance=ExtResource("4_hihw3")]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 216.0
+offset_right = 1856.0
+offset_bottom = 1064.0
+metadata/_edit_lock_ = true
+
+[node name="Level Grid" type="GridContainer" parent="."]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 280.0
+offset_right = 2208.0
+offset_bottom = 1180.0
+scale = Vector2(0.8, 0.8)
+theme_override_constants/h_separation = 235
+theme_override_constants/v_separation = 230
+columns = 9
+
+[node name="Back" parent="." instance=ExtResource("6_hihw3")]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 64.0
+offset_right = 442.0
+offset_bottom = 274.0
+scale = Vector2(0.5, 0.5)
+NewSceneName = "Main Menu"
+IconFrame = 2

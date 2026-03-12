@@ -1,0 +1,109 @@
+[gd_scene load_steps=7 format=3 uid="uid://cl0526835725w"]
+
+[ext_resource type="Script" uid="uid://dylw78yb46uyd" path="res://Scripts/Menus/Pauses/PauseBase.cs" id="1_wp2pm"]
+[ext_resource type="PackedScene" uid="uid://df8k7hiee8ivw" path="res://Scenes/Menus/Elements/menu_9rec.tscn" id="2_rd6ew"]
+[ext_resource type="PackedScene" uid="uid://dywfppviomwti" path="res://Scenes/Menus/Elements/custom_text.tscn" id="3_8n000"]
+[ext_resource type="PackedScene" uid="uid://bpdvmnvfqdllw" path="res://Scenes/Menus/Elements/Buttons/Long/bl_change_scene.tscn" id="3_o0o3y"]
+[ext_resource type="PackedScene" uid="uid://kavty1lqdd42" path="res://Scenes/Menus/Elements/Buttons/Long/b_change_pause.tscn" id="3_raqbk"]
+[ext_resource type="FontFile" uid="uid://61p3plx6sy5a" path="res://Assets/Fonts/cour.ttf" id="4_raqbk"]
+
+[node name="Pause" type="Control"]
+process_mode = 2
+z_index = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wp2pm")
+
+[node name="Fade" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 0.3)
+metadata/_edit_lock_ = true
+
+[node name="Menu9Rect" parent="." instance=ExtResource("2_rd6ew")]
+layout_mode = 0
+offset_left = 125.0
+offset_top = 310.0
+offset_right = 1790.0
+offset_bottom = 840.0
+
+[node name="Labels" type="HBoxContainer" parent="."]
+layout_mode = 2
+offset_left = 200.0
+offset_top = 500.0
+offset_right = 1700.0
+offset_bottom = 600.0
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="Resume" parent="Labels" instance=ExtResource("3_8n000")]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "  Resume
+"
+
+[node name="Restart" parent="Labels" instance=ExtResource("3_8n000")]
+layout_mode = 2
+size_flags_horizontal = 3
+text = " Restart
+"
+
+[node name="Settings" parent="Labels" instance=ExtResource("3_8n000")]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Settings
+"
+
+[node name="Exit" parent="Labels" instance=ExtResource("3_8n000")]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Exit "
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_top = 580.0
+offset_right = 2133.0
+offset_bottom = 790.0
+scale = Vector2(0.9, 0.9)
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="Resume" parent="Buttons" instance=ExtResource("3_raqbk")]
+layout_mode = 2
+TurnOffPause = true
+
+[node name="Restart" parent="Buttons" instance=ExtResource("3_o0o3y")]
+layout_mode = 2
+IconFrame = 1
+
+[node name="Settings" parent="Buttons" instance=ExtResource("3_raqbk")]
+layout_mode = 2
+NewPauseName = 2
+IconFrame = 3
+
+[node name="Exit" parent="Buttons" instance=ExtResource("3_o0o3y")]
+layout_mode = 2
+NewSceneName = "Level Select"
+IconFrame = 2
+
+[node name="Title" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 250.0
+offset_top = 365.0
+offset_right = 1650.0
+offset_bottom = 515.0
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+theme_override_colors/default_color = Color(0.517647, 0.384314, 0.301961, 1)
+theme_override_colors/font_outline_color = Color(0.517647, 0.384314, 0.301961, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/normal_font = ExtResource("4_raqbk")
+theme_override_font_sizes/normal_font_size = 100
+text = "GAME PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1

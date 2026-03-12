@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://chawlxbh31x2"]
+
+[ext_resource type="Texture2D" uid="uid://d0dm1jltutme8" path="res://Assets/Sheets/BackgroundSheet.png" id="1_giuyb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0j1t7"]
+atlas = ExtResource("1_giuyb")
+region = Rect2(1920, 1080, 1920, 120)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_giuyb"]
+atlas = ExtResource("1_giuyb")
+region = Rect2(1920, 2100, 1920, 60)
+
+[node name="Foreground" type="Node"]
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+layer = 100
+scroll_ignore_camera_zoom = true
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(1920, 0)
+
+[node name="TopSprite" type="TextureRect" parent="ParallaxBackground/ParallaxLayer"]
+offset_right = 1920.0
+offset_bottom = 120.0
+texture = SubResource("AtlasTexture_0j1t7")
+
+[node name="BottomSprite" type="TextureRect" parent="ParallaxBackground/ParallaxLayer"]
+visible = false
+offset_top = 960.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = SubResource("AtlasTexture_giuyb")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="ParallaxBackground"]
+color = Color(0.152941, 0.172549, 0.247059, 1)

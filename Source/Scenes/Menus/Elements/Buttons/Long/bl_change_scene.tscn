@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpdvmnvfqdllw"]
+
+[ext_resource type="PackedScene" uid="uid://kvr520dtahq1" path="res://Scenes/Menus/Elements/Buttons/Long/b_long.tscn" id="1_skfx1"]
+[ext_resource type="Script" uid="uid://txlpsl7s31y4" path="res://Scripts/Menus/Buttons/Long/CButtonChangeScene.cs" id="2_twe4f"]
+
+[node name="B Change Scene" instance=ExtResource("1_skfx1")]
+script = ExtResource("2_twe4f")

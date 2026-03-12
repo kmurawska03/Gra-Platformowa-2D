@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=4 uid="uid://e1gg4llpu30t"]
+
+[ext_resource type="PackedScene" uid="uid://8b15eb8kqfs5" path="res://Scenes/Levels/level_base.tscn" id="1_0gqla"]
+[ext_resource type="PackedScene" uid="uid://dywfppviomwti" path="res://Scenes/Menus/Elements/custom_text.tscn" id="2_ou4wu"]
+[ext_resource type="PackedScene" uid="uid://h4s085cntjjf" path="res://Scenes/WorldElements/Obstacles/Dynamic/d_column.tscn" id="2_ufrm4"]
+[ext_resource type="PackedScene" uid="uid://brpk57h63tis8" path="res://Scenes/WorldElements/Interactable/bonfire.tscn" id="3_ou4wu"]
+[ext_resource type="PackedScene" uid="uid://tny70t4xbego" path="res://Scenes/WorldElements/Interactable/star.tscn" id="5_nhpvq"]
+
+[node name="Level" instance=ExtResource("1_0gqla")]
+Level = 3
+
+[node name="PlatformMap" parent="Environment" index="2"]
+tile_map_data = PackedByteArray("AAAAAAoAAAADAAIAAAABAAoAAAABAAAAAAACAAoAAAABAAAAAAADAAoAAAABAAAAAAAEAAoAAAABAAAAAAAFAAoAAAABAAAAAAAGAAoAAAABAAAAAAAHAAoAAAABAAAAAAAIAAoAAAABAAAAAAAJAAoAAAABAAAAAAAKAAoAAAABAAAAAAALAAoAAAABAAAAAAAMAAoAAAABAAAAAAANAAoAAAAEAAIAAAAOAAoAAAABAAEAAAAPAAoAAAABAAEAAAAQAAoAAAABAAEAAAARAAoAAAABAAEAAAASAAoAAAABAAEAAAASAAkAAAAEAAIAAAARAAkAAAABAAAAAAAQAAkAAAABAAAAAAAPAAkAAAABAAAAAAAOAAkAAAABAAAAAAANAAkAAAAAAAAAAAATAAoAAAABAAEAAAATAAkAAAABAAEAAAATAAgAAAABAAEAAAATAAcAAAABAAEAAAATAAYAAAABAAEAAAATAAUAAAABAAEAAAATAAQAAAABAAEAAAATAAMAAAABAAEAAAATAAIAAAABAAEAAAATAAEAAAABAAEAAAATAAAAAAABAAEAAAASAAgAAAAAAAEAAAASAAcAAAAAAAEAAAASAAQAAAAAAAEAAAASAAUAAAAAAAEAAAASAAYAAAAAAAEAAAASAAMAAAAAAAEAAAASAAIAAAAAAAEAAAASAAEAAAAAAAEAAAASAAAAAAAAAAEAAAAHAAgAAAABAAAAAAAGAAgAAAABAAAAAAABAAYAAAABAAAAAAACAAYAAAABAAAAAAADAAYAAAACAAAAAAADAAcAAAACAAIAAAAIAAkAAAACAAIAAAAIAAgAAAACAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAAAAIAAAAGAAkAAAABAAIAAAAHAAkAAAABAAIAAAACAAcAAAABAAIAAAABAAcAAAABAAIAAAAAAAkAAAACAAEAAAAAAAgAAAACAAEAAAAAAAcAAAADAAEAAAAAAAYAAAADAAIAAAAAAAUAAAACAAEAAAAAAAQAAAACAAAAAAAAAAEAAAACAAEAAAAAAAAAAAACAAEAAAD//wMAAAACAAEAAAD//wQAAAADAAIAAAAAAAIAAAACAAIAAAADAAMAAAABAAIAAAADAAIAAAABAAAAAAAEAAIAAAABAAAAAAAEAAMAAAABAAIAAAAFAAIAAAACAAAAAAAFAAMAAAACAAIAAAD//wIAAAADAAEAAAACAAIAAAAAAAAAAAACAAMAAAAAAAIAAAA=")
+
+[node name="ObstacleMap" parent="Environment" index="3"]
+tile_map_data = PackedByteArray("AAAPAAcAAQAAAAEAAAAPAAYAAQAAAAEAAAAPAAUAAQAAAAAAAAA=")
+
+[node name="Flame" parent="Environment/Hints" index="0" instance=ExtResource("2_ou4wu")]
+layout_mode = 1
+offset_left = 550.0
+offset_top = 370.0
+offset_right = 830.0
+offset_bottom = 460.0
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/normal_font_size = 26
+text = "Colors can be mixed together to create new ones [player_interact]"
+
+[node name="DColumn" parent="Objects/Dynamic" index="0" instance=ExtResource("2_ufrm4")]
+position = Vector2(3100, 2100)
+CollisionColor = Color(0.501961, 0, 0.501961, 1)
+
+[node name="Exit" parent="Objects/Interactables" index="0"]
+position = Vector2(3500, 1900)
+
+[node name="Bonfire" parent="Objects/Interactables" index="1" instance=ExtResource("3_ou4wu")]
+position = Vector2(400, 1200)
+_flameColor = Color(0, 0, 1, 1)
+
+[node name="Bonfire2" parent="Objects/Interactables" index="2" instance=ExtResource("3_ou4wu")]
+position = Vector2(1400, 1600)
+_flameColor = Color(1, 0, 0, 1)
+
+[node name="Star" parent="Objects/Interactables" index="3" instance=ExtResource("5_nhpvq")]
+position = Vector2(1700, 580)
+
+[node name="Player" parent="." index="2"]
+position = Vector2(150, 1050)

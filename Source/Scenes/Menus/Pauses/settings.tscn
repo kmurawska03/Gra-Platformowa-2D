@@ -1,0 +1,252 @@
+[gd_scene load_steps=12 format=3 uid="uid://dxuciga3s4lkj"]
+
+[ext_resource type="Script" uid="uid://dylw78yb46uyd" path="res://Scripts/Menus/Pauses/PauseBase.cs" id="1_xpkpo"]
+[ext_resource type="PackedScene" uid="uid://df8k7hiee8ivw" path="res://Scenes/Menus/Elements/menu_9rec.tscn" id="2_6pxab"]
+[ext_resource type="FontFile" uid="uid://61p3plx6sy5a" path="res://Assets/Fonts/cour.ttf" id="3_jar87"]
+[ext_resource type="Texture2D" uid="uid://bnofy71y00etp" path="res://Assets/Sheets/MenuSheet.png" id="5_i7f8q"]
+[ext_resource type="Script" uid="uid://dutdwm08uc82l" path="res://Scripts/Menus/Pauses/BrightnessSlider.cs" id="6_cqaqr"]
+[ext_resource type="PackedScene" uid="uid://fembmno5ce1v" path="res://Scenes/Menus/Elements/Buttons/Long/bl_settings.tscn" id="6_gv0m6"]
+[ext_resource type="PackedScene" uid="uid://dsymppdqdsip4" path="res://Scenes/Menus/Elements/Buttons/Input/b_input.tscn" id="6_kl78a"]
+[ext_resource type="PackedScene" uid="uid://cxtb25k7esvtv" path="res://Scenes/Menus/Elements/Buttons/Input/b_delete_data.tscn" id="7_kl78a"]
+[ext_resource type="PackedScene" uid="uid://bpnjnbo4kb7cd" path="res://Scenes/Menus/Elements/Buttons/Long/bl_default.tscn" id="9_uure7"]
+[ext_resource type="Script" uid="uid://c2tb1dnnihlvi" path="res://Scripts/Menus/Buttons/Long/CButtonDefault.cs" id="10_jrre3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cqaqr"]
+atlas = ExtResource("5_i7f8q")
+region = Rect2(1920, 360, 1640, 510)
+
+[node name="Settings" type="Control"]
+process_mode = 2
+z_index = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xpkpo")
+
+[node name="Fade" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 0.3)
+metadata/_edit_lock_ = true
+
+[node name="Menu9Rect" parent="." instance=ExtResource("2_6pxab")]
+layout_mode = 0
+offset_left = 410.0
+offset_top = 60.0
+offset_right = 1540.0
+offset_bottom = 1040.0
+metadata/_edit_lock_ = true
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 445.0
+offset_top = 490.0
+offset_right = 2565.0
+offset_bottom = 1005.0
+scale = Vector2(0.5, 1)
+mouse_filter = 2
+texture = SubResource("AtlasTexture_cqaqr")
+metadata/_edit_lock_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 500.0
+offset_top = 115.0
+offset_right = 1450.0
+offset_bottom = 820.0
+alignment = 1
+
+[node name="Adjustments" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.3
+alignment = 1
+
+[node name="Labels" type="VBoxContainer" parent="VBoxContainer/Adjustments"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Brightness" type="RichTextLabel" parent="VBoxContainer/Adjustments/Labels"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.517647, 0.384314, 0.301961, 1)
+theme_override_colors/font_outline_color = Color(0.517647, 0.384314, 0.301961, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/normal_font = ExtResource("3_jar87")
+theme_override_font_sizes/normal_font_size = 35
+text = "Brightness"
+vertical_alignment = 1
+
+[node name="Volume" type="RichTextLabel" parent="VBoxContainer/Adjustments/Labels"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.517647, 0.384314, 0.301961, 1)
+theme_override_colors/font_outline_color = Color(0.517647, 0.384314, 0.301961, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/normal_font = ExtResource("3_jar87")
+theme_override_font_sizes/normal_font_size = 35
+text = "Volume
+"
+vertical_alignment = 1
+
+[node name="Sliders" type="VBoxContainer" parent="VBoxContainer/Adjustments"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Brightness" type="HSlider" parent="VBoxContainer/Adjustments/Sliders"]
+layout_mode = 2
+size_flags_vertical = 6
+min_value = 1.0
+value = 50.0
+script = ExtResource("6_cqaqr")
+
+[node name="Volume" type="HSlider" parent="VBoxContainer/Adjustments/Sliders"]
+layout_mode = 2
+size_flags_vertical = 6
+value = 50.0
+
+[node name="Separation1" type="ColorRect" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.01
+color = Color(0.329159, 0.329158, 0.329158, 1)
+
+[node name="Keybinds" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.2
+
+[node name="Labels" type="VBoxContainer" parent="VBoxContainer/Keybinds"]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Title" type="RichTextLabel" parent="VBoxContainer/Keybinds/Labels"]
+process_mode = 2
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.15
+theme_override_colors/default_color = Color(0.517647, 0.384314, 0.301961, 1)
+theme_override_colors/font_outline_color = Color(0.517647, 0.384314, 0.301961, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/normal_font = ExtResource("3_jar87")
+theme_override_font_sizes/normal_font_size = 35
+text = "Change controls"
+vertical_alignment = 1
+
+[node name="Keys" type="HBoxContainer" parent="VBoxContainer/Keybinds/Labels"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Descriptions" type="RichTextLabel" parent="VBoxContainer/Keybinds/Labels/Keys"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.517647, 0.384314, 0.301961, 1)
+theme_override_colors/font_outline_color = Color(0.517647, 0.384314, 0.301961, 1)
+theme_override_constants/outline_size = 2
+theme_override_constants/line_separation = 24
+theme_override_fonts/normal_font = ExtResource("3_jar87")
+theme_override_font_sizes/normal_font_size = 35
+text = "Left
+Right
+Jump
+Interact
+Put out flame
+Pause"
+autowrap_mode = 0
+vertical_alignment = 2
+
+[node name="Buttons" type="VBoxContainer" parent="VBoxContainer/Keybinds/Labels/Keys"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_constants/separation = 0
+
+[node name="Left" parent="VBoxContainer/Keybinds/Labels/Keys/Buttons" instance=ExtResource("6_kl78a")]
+layout_mode = 2
+_action = "player_left"
+
+[node name="Right" parent="VBoxContainer/Keybinds/Labels/Keys/Buttons" instance=ExtResource("6_kl78a")]
+layout_mode = 2
+_action = "player_right"
+
+[node name="Jump" parent="VBoxContainer/Keybinds/Labels/Keys/Buttons" instance=ExtResource("6_kl78a")]
+layout_mode = 2
+_action = "player_up"
+
+[node name="LightOn" parent="VBoxContainer/Keybinds/Labels/Keys/Buttons" instance=ExtResource("6_kl78a")]
+layout_mode = 2
+_action = "player_interact"
+
+[node name="LightOff" parent="VBoxContainer/Keybinds/Labels/Keys/Buttons" instance=ExtResource("6_kl78a")]
+layout_mode = 2
+_action = "flame_end"
+
+[node name="Pause" parent="VBoxContainer/Keybinds/Labels/Keys/Buttons" instance=ExtResource("6_kl78a")]
+layout_mode = 2
+_action = "player_pause"
+
+[node name="Separation2" type="ColorRect" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.01
+color = Color(0.329159, 0.329158, 0.329158, 1)
+
+[node name="Data" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.15
+
+[node name="Description" type="RichTextLabel" parent="VBoxContainer/Data"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/default_color = Color(0.630875, 0.0223362, 0.120738, 1)
+theme_override_colors/font_outline_color = Color(0.631373, 0.0235294, 0.121569, 1)
+theme_override_constants/outline_size = 3
+theme_override_constants/line_separation = 18
+theme_override_fonts/normal_font = ExtResource("3_jar87")
+theme_override_font_sizes/normal_font_size = 35
+text = "Delete Save"
+vertical_alignment = 2
+
+[node name="Delete" parent="VBoxContainer/Data" instance=ExtResource("7_kl78a")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.6
+
+[node name="Separation3" type="ColorRect" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.01
+color = Color(0.329159, 0.329158, 0.329158, 1)
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 2
+offset_left = 500.0
+offset_top = 835.0
+offset_right = 1857.0
+offset_bottom = 1045.0
+scale = Vector2(0.7, 0.7)
+theme_override_constants/separation = 100
+alignment = 1
+
+[node name="Save" parent="Buttons" instance=ExtResource("6_gv0m6")]
+layout_mode = 2
+_save = true
+ButtonText = "Save"
+_isIcon = false
+
+[node name="Default" parent="Buttons" instance=ExtResource("9_uure7")]
+layout_mode = 2
+script = ExtResource("10_jrre3")
+ButtonText = "Default"
+_isIcon = false
+
+[node name="Cancel" parent="Buttons" instance=ExtResource("6_gv0m6")]
+layout_mode = 2
+ButtonText = "Cancel"
+_isIcon = false

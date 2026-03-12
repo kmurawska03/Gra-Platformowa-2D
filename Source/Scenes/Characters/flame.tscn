@@ -1,0 +1,103 @@
+[gd_scene load_steps=14 format=3 uid="uid://chx1ldp1bdvsi"]
+
+[ext_resource type="Texture2D" uid="uid://b7bwvoapeqaja" path="res://Assets/Sheets/CandleSheet.png" id="2_yqfpq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fjlf2"]
+radius = 576.056
+
+[sub_resource type="Gradient" id="Gradient_nc6ro"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_hc33i"]
+gradient = SubResource("Gradient_nc6ro")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.9, 0.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hc33i"]
+atlas = ExtResource("2_yqfpq")
+region = Rect2(150, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vkltb"]
+atlas = ExtResource("2_yqfpq")
+region = Rect2(250, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iuuge"]
+atlas = ExtResource("2_yqfpq")
+region = Rect2(350, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ic8cm"]
+atlas = ExtResource("2_yqfpq")
+region = Rect2(450, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3sfbh"]
+atlas = ExtResource("2_yqfpq")
+region = Rect2(550, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxqii"]
+atlas = ExtResource("2_yqfpq")
+region = Rect2(650, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2wkf"]
+atlas = ExtResource("2_yqfpq")
+region = Rect2(750, 200, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gdr5e"]
+atlas = ExtResource("2_yqfpq")
+region = Rect2(850, 200, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nxrqk"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hc33i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vkltb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iuuge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ic8cm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3sfbh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxqii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2wkf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gdr5e")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[node name="Flame" type="Node2D"]
+
+[node name="Light" type="Area2D" parent="."]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Light"]
+shape = SubResource("CircleShape2D_fjlf2")
+
+[node name="PointLight" type="PointLight2D" parent="Light"]
+visible = false
+position = Vector2(-7.62939e-06, -6.10352e-05)
+scale = Vector2(22, 22)
+color = Color(0, 0, 0, 1)
+range_layer_min = -512
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_hc33i")
+
+[node name="FlameSprite" type="AnimatedSprite2D" parent="."]
+visible = false
+position = Vector2(0, -40)
+sprite_frames = SubResource("SpriteFrames_nxrqk")
+autoplay = "default"
+frame_progress = 0.208989

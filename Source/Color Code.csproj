@@ -1,0 +1,14 @@
+<Project Sdk="Godot.NET.Sdk/4.4.1">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>ColorCode</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="OpenTK" Version="5.0.0-pre.15" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Scripts\Util\OpenGL\shader.frag" />
+    <Content Include="Scripts\Util\OpenGL\shader.vert" />
+  </ItemGroup>
+</Project>

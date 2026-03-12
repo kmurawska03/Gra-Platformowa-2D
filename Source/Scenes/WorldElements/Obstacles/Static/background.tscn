@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://bloa10kkgxjab"]
+
+[ext_resource type="Texture2D" uid="uid://d0dm1jltutme8" path="res://Assets/Sheets/BackgroundSheet.png" id="1_763it"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bklbn"]
+atlas = ExtResource("1_763it")
+region = Rect2(0, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_763it"]
+atlas = ExtResource("1_763it")
+region = Rect2(1920, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qebyh"]
+atlas = ExtResource("1_763it")
+region = Rect2(0, 1080, 1920, 1080)
+
+[node name="Background" type="ParallaxBackground"]
+scroll_ignore_camera_zoom = true
+
+[node name="Layer1" type="ParallaxLayer" parent="."]
+motion_scale = Vector2(0.1, 0.1)
+motion_mirroring = Vector2(1920, 0)
+
+[node name="Sprite" type="Sprite2D" parent="Layer1"]
+position = Vector2(960, 540)
+texture = SubResource("AtlasTexture_bklbn")
+
+[node name="Layer2" type="ParallaxLayer" parent="."]
+motion_scale = Vector2(0.3, 0.3)
+motion_mirroring = Vector2(1920, 0)
+
+[node name="Sprite" type="Sprite2D" parent="Layer2"]
+position = Vector2(960, 540)
+texture = SubResource("AtlasTexture_763it")
+
+[node name="Layer3" type="ParallaxLayer" parent="."]
+motion_scale = Vector2(0.5, 0.5)
+motion_mirroring = Vector2(1920, 0)
+
+[node name="Sprite" type="Sprite2D" parent="Layer3"]
+position = Vector2(960, 540)
+texture = SubResource("AtlasTexture_qebyh")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.152825, 0.172194, 0.248875, 1)

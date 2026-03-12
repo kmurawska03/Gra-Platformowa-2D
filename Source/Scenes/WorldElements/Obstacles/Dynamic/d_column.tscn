@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=3 uid="uid://h4s085cntjjf"]
+
+[ext_resource type="PackedScene" uid="uid://0adgpdbvosby" path="res://Scenes/WorldElements/Obstacles/Dynamic/collision_object.tscn" id="1_sft33"]
+[ext_resource type="Texture2D" uid="uid://dqao1jv1koi8" path="res://Assets/Sheets/ObjectSheet.png" id="2_6vhqv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a2oga"]
+atlas = ExtResource("2_6vhqv")
+region = Rect2(0, 600, 200, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_moq0u"]
+size = Vector2(200, 330)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vhqv"]
+atlas = ExtResource("2_6vhqv")
+region = Rect2(0, 400, 200, 200)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_moq0u"]
+atlas = ExtResource("2_6vhqv")
+region = Rect2(0, 800, 200, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a2oga"]
+size = Vector2(200, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6vhqv"]
+size = Vector2(200, 190)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6vhqv"]
+radius = 40.0
+height = 340.0
+
+[node name="DColumn" instance=ExtResource("1_sft33")]
+
+[node name="Sprite" parent="." index="0"]
+position = Vector2(0, -300)
+scale = Vector2(1, 3)
+texture = SubResource("AtlasTexture_a2oga")
+
+[node name="Collision" parent="." index="1"]
+visible = false
+position = Vector2(0, -355)
+shape = SubResource("RectangleShape2D_moq0u")
+
+[node name="Collision" parent="CollisionDetection" index="0"]
+position = Vector2(0, -355)
+shape = SubResource("RectangleShape2D_moq0u")
+
+[node name="Overlay" type="StaticBody2D" parent="." index="3"]
+
+[node name="TopSprite" type="Sprite2D" parent="Overlay" index="0"]
+position = Vector2(0, -600)
+texture = SubResource("AtlasTexture_6vhqv")
+
+[node name="BottomSprite" type="Sprite2D" parent="Overlay" index="1"]
+position = Vector2(0, -100)
+texture = SubResource("AtlasTexture_moq0u")
+
+[node name="TopCollision" type="CollisionShape2D" parent="Overlay" index="2"]
+position = Vector2(0, -610)
+shape = SubResource("RectangleShape2D_a2oga")
+
+[node name="BottomCollision" type="CollisionShape2D" parent="Overlay" index="3"]
+position = Vector2(0, -95)
+shape = SubResource("RectangleShape2D_6vhqv")
+
+[node name="Circle" parent="LightDetection" index="0"]
+position = Vector2(0, -360)
+shape = SubResource("CapsuleShape2D_6vhqv")

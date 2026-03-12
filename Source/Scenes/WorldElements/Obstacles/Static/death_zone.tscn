@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxquevfsnejbl"]
+
+[ext_resource type="Script" uid="uid://xtdi18f2l0n6" path="res://Scripts/Mechanics/DeathZone.cs" id="1_dxgmi"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_stt5l"]
+
+[node name="DeathZone" type="Area2D"]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_dxgmi")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("WorldBoundaryShape2D_stt5l")

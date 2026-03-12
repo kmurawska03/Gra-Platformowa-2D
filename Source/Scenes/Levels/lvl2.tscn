@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=4 uid="uid://cogg76elnox5e"]
+
+[ext_resource type="PackedScene" uid="uid://8b15eb8kqfs5" path="res://Scenes/Levels/level_base.tscn" id="1_8rgcm"]
+[ext_resource type="PackedScene" uid="uid://dywfppviomwti" path="res://Scenes/Menus/Elements/custom_text.tscn" id="2_kkuei"]
+[ext_resource type="PackedScene" uid="uid://dir6okaucjtyo" path="res://Scenes/WorldElements/Obstacles/Dynamic/d_platform.tscn" id="2_ofb53"]
+[ext_resource type="PackedScene" uid="uid://tny70t4xbego" path="res://Scenes/WorldElements/Interactable/star.tscn" id="4_3m47l"]
+
+[node name="Level" instance=ExtResource("1_8rgcm")]
+Level = 2
+
+[node name="PlatformMap" parent="Environment" index="2"]
+tile_map_data = PackedByteArray("AAAAAAAAAAACAAEAAAAAAAEAAAACAAEAAAAAAAIAAAACAAEAAAAAAAMAAAACAAEAAAAAAAQAAAACAAEAAAAAAAUAAAACAAEAAAAAAAYAAAACAAEAAAAAAAcAAAACAAEAAAAAAAgAAAACAAEAAAAAAAkAAAACAAEAAAAAAAoAAAADAAIAAAABAAoAAAABAAAAAAACAAoAAAABAAAAAAADAAoAAAAEAAIAAAAEAAoAAAABAAEAAAAFAAoAAAABAAEAAAAGAAoAAAACAAEAAAANAAoAAAABAAEAAAAOAAoAAAABAAEAAAAPAAoAAAADAAIAAAAQAAoAAAABAAAAAAARAAoAAAABAAAAAAASAAoAAAAEAAIAAAASAAkAAAAAAAEAAAASAAgAAAAAAAEAAAASAAcAAAAAAAEAAAASAAUAAAAEAAEAAAASAAQAAAAEAAIAAAASAAMAAAAAAAEAAAASAAIAAAAAAAEAAAASAAEAAAAAAAEAAAASAAAAAAAAAAEAAAATAAAAAAABAAEAAAATAAEAAAABAAEAAAATAAIAAAABAAEAAAATAAMAAAABAAEAAAATAAQAAAABAAEAAAATAAUAAAABAAEAAAATAAYAAAABAAEAAAATAAcAAAABAAEAAAATAAgAAAABAAEAAAATAAkAAAABAAEAAAATAAoAAAABAAEAAAAGAAkAAAACAAEAAAAGAAgAAAACAAEAAAAGAAcAAAACAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAEAAAAMAAkAAAAAAAEAAAAMAAoAAAAAAAEAAAAFAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAEAAIAAAAFAAgAAAAEAAIAAAANAAcAAAACAAAAAAAOAAgAAAACAAAAAAAPAAkAAAACAAAAAAANAAgAAAADAAIAAAAOAAkAAAADAAIAAAANAAkAAAABAAEAAAAFAAkAAAABAAEAAAAQAAYAAAABAAIAAAARAAUAAAAEAAAAAAAQAAUAAAABAAAAAAAPAAYAAAAAAAIAAAAPAAUAAAAAAAAAAAARAAYAAAACAAIAAAASAAYAAAAAAAEAAAARAAQAAAAAAAAAAAA=")
+
+[node name="Flame" parent="Environment/Hints" index="0" instance=ExtResource("2_kkuei")]
+layout_mode = 1
+offset_left = 770.0
+offset_top = 370.0
+offset_right = 1090.0
+offset_bottom = 460.0
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/normal_font_size = 30
+text = "At times it is better to stay in the dark [flame_end]"
+
+[node name="Star" parent="Environment/Hints" index="1" instance=ExtResource("2_kkuei")]
+layout_mode = 1
+offset_left = 1610.0
+offset_top = 200.0
+offset_right = 1790.0
+offset_bottom = 290.0
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/normal_font_size = 30
+text = "Collect the star [player_interact]"
+
+[node name="Platform" parent="Objects/Dynamic" index="0" instance=ExtResource("2_ofb53")]
+position = Vector2(1900, 1480)
+CollisionColor = Color(1, 0, 0, 1)
+
+[node name="Exit" parent="Objects/Interactables" index="0"]
+position = Vector2(3400, 2100)
+
+[node name="Star" parent="Objects/Interactables" index="1" instance=ExtResource("4_3m47l")]
+position = Vector2(3600, 860)
+
+[node name="Player" parent="." index="2"]
+position = Vector2(150, 1050)
+StartingColor = Color(1, 0, 0, 1)

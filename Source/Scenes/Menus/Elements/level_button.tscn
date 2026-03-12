@@ -1,0 +1,93 @@
+[gd_scene load_steps=10 format=3 uid="uid://bexvjq7lao03a"]
+
+[ext_resource type="Texture2D" uid="uid://bnofy71y00etp" path="res://Assets/Sheets/MenuSheet.png" id="1_18le3"]
+[ext_resource type="Script" uid="uid://c0l7veueman7g" path="res://Scripts/Menus/LevelButton.cs" id="1_y50b4"]
+[ext_resource type="FontFile" uid="uid://61p3plx6sy5a" path="res://Assets/Fonts/cour.ttf" id="2_iaia4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iaia4"]
+atlas = ExtResource("1_18le3")
+region = Rect2(2410, 870, 330, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y50b4"]
+atlas = ExtResource("1_18le3")
+region = Rect2(3070, 870, 330, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_evc5y"]
+atlas = ExtResource("1_18le3")
+region = Rect2(2740, 870, 330, 210)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lb6ak"]
+atlas = ExtResource("1_18le3")
+region = Rect2(3400, 870, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76oj0"]
+atlas = ExtResource("1_18le3")
+region = Rect2(3400, 870, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_je2vl"]
+atlas = ExtResource("1_18le3")
+region = Rect2(3400, 870, 100, 100)
+
+[node name="LevelButton" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 210.0
+script = ExtResource("1_y50b4")
+
+[node name="Button" type="TextureButton" parent="."]
+layout_mode = 0
+offset_right = 330.0
+offset_bottom = 210.0
+scale = Vector2(0.6, 1)
+texture_normal = SubResource("AtlasTexture_iaia4")
+texture_pressed = SubResource("AtlasTexture_y50b4")
+texture_hover = SubResource("AtlasTexture_evc5y")
+texture_disabled = SubResource("AtlasTexture_y50b4")
+
+[node name="Box" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 45.0
+offset_right = 180.0
+offset_bottom = 180.0
+mouse_filter = 2
+
+[node name="Text" type="RichTextLabel" parent="Box"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.541176, 0.541176, 0.541176, 1)
+theme_override_colors/font_outline_color = Color(0.541176, 0.541176, 0.541176, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/normal_font = ExtResource("2_iaia4")
+theme_override_font_sizes/normal_font_size = 80
+text = "999"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="Stars" type="HBoxContainer" parent="Box"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+mouse_filter = 2
+theme_override_constants/separation = 15
+
+[node name="Sprite1" type="Sprite2D" parent="Box/Stars"]
+self_modulate = Color(0.219501, 0.219501, 0.219501, 1)
+position = Vector2(20, 13)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_lb6ak")
+
+[node name="Sprite2" type="Sprite2D" parent="Box/Stars"]
+self_modulate = Color(0.219608, 0.219608, 0.219608, 1)
+position = Vector2(80, 13)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_76oj0")
+
+[node name="Sprite3" type="Sprite2D" parent="Box/Stars"]
+self_modulate = Color(0.219608, 0.219608, 0.219608, 1)
+position = Vector2(140, 13)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_je2vl")

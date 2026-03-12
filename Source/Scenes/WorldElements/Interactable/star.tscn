@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://tny70t4xbego"]
+
+[ext_resource type="PackedScene" uid="uid://cdyxao01t3hdf" path="res://Scenes/WorldElements/Interactable/interactable_base.tscn" id="1_irv12"]
+[ext_resource type="Script" uid="uid://bnnjaeus50cda" path="res://Scripts/Objects/Interactable/Star.cs" id="2_x1xps"]
+[ext_resource type="Texture2D" uid="uid://bnofy71y00etp" path="res://Assets/Sheets/MenuSheet.png" id="3_bnbx3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_is3jd"]
+atlas = ExtResource("3_bnbx3")
+region = Rect2(3400, 870, 100, 100)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_irv12"]
+radius = 64.0
+height = 128.0
+
+[node name="Star" instance=ExtResource("1_irv12")]
+script = ExtResource("2_x1xps")
+
+[node name="Sprite" type="Sprite2D" parent="." index="0"]
+self_modulate = Color(0.764704, 0.669008, 0.240915, 1)
+position = Vector2(0, -72)
+scale = Vector2(1.6, 1.6)
+texture = SubResource("AtlasTexture_is3jd")
+
+[node name="Collision" parent="Interaction" index="0"]
+position = Vector2(0, -72)
+shape = SubResource("CapsuleShape2D_irv12")

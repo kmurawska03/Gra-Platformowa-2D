@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://cdyxao01t3hdf"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4ybtc"]
+radius = 16.0
+height = 80.0
+
+[node name="Interactable Base" type="Node2D"]
+
+[node name="Interaction" type="Area2D" parent="."]
+collision_mask = 4
+
+[node name="Collision" type="CollisionShape2D" parent="Interaction"]
+position = Vector2(0, -40)
+shape = SubResource("CapsuleShape2D_4ybtc")

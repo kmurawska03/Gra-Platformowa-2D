@@ -1,0 +1,126 @@
+[gd_scene load_steps=11 format=3 uid="uid://bsv8df05vj5on"]
+
+[ext_resource type="Script" uid="uid://dylw78yb46uyd" path="res://Scripts/Menus/Pauses/PauseBase.cs" id="1_iqnd6"]
+[ext_resource type="PackedScene" uid="uid://df8k7hiee8ivw" path="res://Scenes/Menus/Elements/menu_9rec.tscn" id="2_epgmb"]
+[ext_resource type="Texture2D" uid="uid://bnofy71y00etp" path="res://Assets/Sheets/MenuSheet.png" id="3_7olpj"]
+[ext_resource type="PackedScene" uid="uid://bpdvmnvfqdllw" path="res://Scenes/Menus/Elements/Buttons/Long/bl_change_scene.tscn" id="4_qiq20"]
+[ext_resource type="FontFile" uid="uid://61p3plx6sy5a" path="res://Assets/Fonts/cour.ttf" id="5_m2e8n"]
+[ext_resource type="PackedScene" uid="uid://brpk57h63tis8" path="res://Scenes/WorldElements/Interactable/bonfire.tscn" id="6_2p5ee"]
+[ext_resource type="PackedScene" uid="uid://dywfppviomwti" path="res://Scenes/Menus/Elements/custom_text.tscn" id="7_epgmb"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_iqnd6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g2r65"]
+atlas = ExtResource("3_7olpj")
+region = Rect2(1920, 0, 1640, 870)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epgmb"]
+atlas = ExtResource("3_7olpj")
+region = Rect2(3400, 870, 100, 100)
+
+[node name="LevelFinish" type="Control"]
+process_mode = 2
+z_index = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iqnd6")
+
+[node name="Fade" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 0.3)
+metadata/_edit_lock_ = true
+
+[node name="Menu9Rect" parent="." instance=ExtResource("2_epgmb")]
+material = SubResource("CanvasItemMaterial_iqnd6")
+layout_mode = 0
+offset_left = 93.0
+offset_top = 80.0
+offset_right = 1800.0
+offset_bottom = 1010.0
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 130.0
+offset_top = 110.0
+offset_right = 1770.0
+offset_bottom = 980.0
+texture = SubResource("AtlasTexture_g2r65")
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 300.0
+offset_top = 740.0
+offset_right = 1600.0
+offset_bottom = 950.0
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="Exit" parent="Buttons" instance=ExtResource("4_qiq20")]
+layout_mode = 2
+NewSceneName = "Level Select"
+IconFrame = 2
+
+[node name="Restart" parent="Buttons" instance=ExtResource("4_qiq20")]
+layout_mode = 2
+IconFrame = 1
+
+[node name="Next" parent="Buttons" instance=ExtResource("4_qiq20")]
+layout_mode = 2
+
+[node name="Title" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 150.0
+offset_right = 1500.0
+offset_bottom = 350.0
+theme_override_colors/default_color = Color(0.517318, 0.382713, 0.302268, 1)
+theme_override_colors/font_outline_color = Color(0.517647, 0.384314, 0.301961, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/normal_font = ExtResource("5_m2e8n")
+theme_override_font_sizes/normal_font_size = 125
+text = "LEVEL FINISHED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stars" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(1.3, 1.3)
+
+[node name="Finished" parent="Stars" instance=ExtResource("6_2p5ee")]
+position = Vector2(423.077, 446.154)
+_flameColor = Color(1, 0, 0, 1)
+
+[node name="TimeReq" parent="Stars" instance=ExtResource("7_epgmb")]
+visible = false
+layout_mode = 1
+offset_left = 676.923
+offset_top = 353.846
+offset_right = 744.923
+offset_bottom = 355.846
+theme_override_colors/default_color = Color(0.607843, 0.486275, 0.384314, 0.196078)
+theme_override_colors/font_outline_color = Color(0.607843, 0.486275, 0.384314, 0.196078)
+text = "0:00
+"
+
+[node name="Timer" parent="Stars" instance=ExtResource("6_2p5ee")]
+position = Vector2(730.769, 446.154)
+_flameColor = Color(1, 0.501961, 0, 1)
+
+[node name="Star" type="Sprite2D" parent="Stars"]
+visible = false
+self_modulate = Color(0.607843, 0.486275, 0.384314, 0.588235)
+position = Vector2(1038.46, 376.923)
+scale = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_epgmb")
+
+[node name="NoHints" parent="Stars" instance=ExtResource("6_2p5ee")]
+position = Vector2(1038.46, 446.154)
+_flameColor = Color(1, 1, 0, 1)

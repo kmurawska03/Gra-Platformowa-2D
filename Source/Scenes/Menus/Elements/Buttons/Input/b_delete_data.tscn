@@ -1,0 +1,53 @@
+[gd_scene load_steps=5 format=3 uid="uid://cxtb25k7esvtv"]
+
+[ext_resource type="Texture2D" uid="uid://bnofy71y00etp" path="res://Assets/Sheets/MenuSheet.png" id="1_7taft"]
+[ext_resource type="Script" uid="uid://81qknenlnpb0" path="res://Scripts/Menus/Buttons/DeleteSave.cs" id="1_kesiu"]
+[ext_resource type="PackedScene" uid="uid://dywfppviomwti" path="res://Scenes/Menus/Elements/custom_text.tscn" id="2_kesiu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7e80"]
+atlas = ExtResource("1_7taft")
+region = Rect2(1770, 1080, 150, 100)
+
+[node name="Button" type="Button"]
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("1_kesiu")
+
+[node name="Texture" type="NinePatchRect" parent="."]
+offset_left = -15.0
+offset_top = -10.0
+offset_right = 370.0
+offset_bottom = 70.0
+texture = SubResource("AtlasTexture_q7e80")
+patch_margin_left = 30
+patch_margin_top = 20
+patch_margin_right = 30
+patch_margin_bottom = 20
+
+[node name="Text" parent="." instance=ExtResource("2_kesiu")]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.037
+anchor_bottom = 0.1
+offset_right = 354.704
+offset_bottom = 59.2
+grow_horizontal = 1
+grow_vertical = 1
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.671886, 0, 0.020545, 1)
+theme_override_colors/font_outline_color = Color(0.670588, 0, 0.0196078, 1)
+text = "DELETE
+"
+
+[node name="Confirmation" type="ConfirmationDialog" parent="."]
+auto_translate_mode = 1
+title = "DELETING SAVE"
+initial_position = 1
+size = Vector2i(500, 120)
+unresizable = true
+always_on_top = true
+min_size = Vector2i(200, 100)
+ok_button_text = "DELETE"
+dialog_text = "Are you sure you want to delete your save data?
+[This action will return you to the Main Menu]"
+dialog_close_on_escape = false

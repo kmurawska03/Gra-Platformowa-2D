@@ -1,0 +1,83 @@
+[gd_scene load_steps=6 format=4 uid="uid://bra8nmneru17h"]
+
+[ext_resource type="PackedScene" uid="uid://8b15eb8kqfs5" path="res://Scenes/Levels/level_base.tscn" id="1_g0k3c"]
+[ext_resource type="PackedScene" uid="uid://h4s085cntjjf" path="res://Scenes/WorldElements/Obstacles/Dynamic/d_column.tscn" id="2_3wfh3"]
+[ext_resource type="PackedScene" uid="uid://dir6okaucjtyo" path="res://Scenes/WorldElements/Obstacles/Dynamic/d_platform.tscn" id="3_scovs"]
+[ext_resource type="PackedScene" uid="uid://brpk57h63tis8" path="res://Scenes/WorldElements/Interactable/bonfire.tscn" id="4_fjs3t"]
+[ext_resource type="PackedScene" uid="uid://tny70t4xbego" path="res://Scenes/WorldElements/Interactable/star.tscn" id="5_scovs"]
+
+[node name="Level" instance=ExtResource("1_g0k3c")]
+Level = 5
+
+[node name="RightWall" parent="Environment/Boundaries" index="1"]
+offset_left = 2600.0
+offset_top = -30.0
+offset_right = 2610.0
+offset_bottom = 70.0
+
+[node name="PlatformMap" parent="Environment" index="2"]
+tile_map_data = PackedByteArray("AAAAAAoAAAABAAEAAAABAAoAAAABAAEAAAACAAoAAAABAAEAAAADAAoAAAABAAEAAAAEAAoAAAADAAIAAAAFAAoAAAABAAAAAAAGAAoAAAABAAAAAAAHAAoAAAABAAAAAAAIAAoAAAABAAAAAAAJAAoAAAABAAAAAAAKAAoAAAABAAAAAAAMAAoAAAABAAAAAAANAAoAAAABAAAAAAAOAAoAAAABAAAAAAAPAAoAAAABAAAAAAAQAAoAAAABAAAAAAARAAoAAAAEAAIAAAASAAoAAAABAAEAAAATAAoAAAABAAEAAAAUAAoAAAABAAEAAAAVAAoAAAABAAEAAAAWAAoAAAABAAEAAAAXAAoAAAABAAEAAAAYAAoAAAABAAEAAAAZAAoAAAABAAEAAAAAAAYAAAADAAIAAAABAAYAAAABAAAAAAACAAYAAAABAAAAAAADAAYAAAABAAAAAAAEAAYAAAABAAAAAAAFAAYAAAABAAAAAAAGAAYAAAABAAAAAAAHAAYAAAABAAAAAAAIAAYAAAABAAAAAAAJAAYAAAACAAAAAAAJAAcAAAACAAEAAAAJAAgAAAADAAIAAAAIAAkAAAABAAIAAAAIAAgAAAABAAEAAAAIAAcAAAABAAEAAAAHAAcAAAABAAEAAAAGAAcAAAABAAEAAAAFAAcAAAABAAEAAAAEAAcAAAABAAEAAAADAAcAAAABAAEAAAACAAcAAAABAAEAAAABAAcAAAABAAEAAAAAAAcAAAABAAEAAAAAAAgAAAABAAEAAAAAAAkAAAABAAEAAAABAAkAAAABAAEAAAABAAgAAAABAAEAAAACAAgAAAABAAEAAAACAAkAAAABAAEAAAADAAgAAAABAAEAAAADAAkAAAABAAEAAAAEAAkAAAADAAEAAAAEAAgAAAABAAEAAAAFAAgAAAABAAEAAAAFAAkAAAABAAIAAAAGAAkAAAABAAIAAAAHAAkAAAABAAIAAAAGAAgAAAABAAEAAAAHAAgAAAABAAEAAAAAAAUAAAACAAEAAAAAAAQAAAACAAEAAAAAAAMAAAACAAEAAAAAAAIAAAACAAEAAAAAAAEAAAACAAEAAAAAAAAAAAACAAEAAAAMAAQAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAIAAAAMAAYAAAABAAIAAAANAAYAAAABAAIAAAANAAUAAAABAAEAAAANAAQAAAABAAAAAAAMAAUAAAAEAAIAAAALAAoAAAABAAAAAAAKAAgAAAACAAAAAAAKAAkAAAACAAIAAAAOAAQAAAABAAAAAAAOAAUAAAABAAEAAAAOAAYAAAABAAIAAAAPAAQAAAABAAAAAAAPAAUAAAABAAEAAAAPAAYAAAABAAIAAAAQAAQAAAACAAAAAAAQAAUAAAACAAEAAAAQAAYAAAACAAIAAAASAAQAAAAAAAAAAAASAAUAAAAAAAIAAAATAAQAAAABAAAAAAATAAUAAAABAAIAAAAUAAQAAAACAAAAAAAUAAUAAAACAAIAAAAWAAQAAAAAAAAAAAAWAAUAAAAAAAIAAAAXAAQAAAAEAAIAAAAYAAQAAAABAAEAAAAZAAkAAAABAAEAAAAZAAgAAAAEAAIAAAAZAAcAAAAAAAEAAAAZAAYAAAAAAAEAAAAZAAUAAAAEAAEAAAAZAAQAAAABAAEAAAAZAAMAAAABAAEAAAAZAAIAAAABAAEAAAAZAAEAAAABAAEAAAAZAAAAAAABAAEAAAAXAAUAAAABAAIAAAAYAAUAAAABAAIAAAAWAAkAAAABAAAAAAAXAAkAAAAEAAIAAAAXAAgAAAAAAAAAAAAYAAgAAAABAAAAAAAYAAkAAAABAAEAAAAEAAUAAAAAAAIAAAAGAAUAAAACAAIAAAAFAAUAAAABAAIAAAAFAAQAAAABAAAAAAAGAAQAAAACAAAAAAAEAAQAAAAAAAAAAAAXAAIAAAAEAAEAAAAWAAAAAAAEAAEAAAAVAAAAAAAAAAIAAAAWAAIAAAAAAAIAAAAXAAMAAAAAAAEAAAAWAAEAAAAAAAEAAAAXAAEAAAABAAEAAAAXAAAAAAABAAEAAAAYAAAAAAABAAEAAAAYAAEAAAABAAEAAAAYAAIAAAABAAEAAAAYAAMAAAABAAEAAAASAAkAAAABAAAAAAATAAkAAAABAAAAAAAUAAkAAAABAAAAAAAVAAkAAAABAAAAAAARAAkAAAAAAAAAAAAJAAkAAAABAAIAAAA=")
+
+[node name="ObstacleMap" parent="Environment" index="3"]
+tile_map_data = PackedByteArray("AAANAAUAAQAAAAEAAAANAAYAAQAAAAEAAAANAAcAAQAAAAEAAAANAAgAAQAAAAEAAAANAAIAAQAAAAEAAAANAAEAAQAAAAEAAAATAAUAAQAAAAEAAAATAAYAAQAAAAEAAAATAAcAAQAAAAEAAAATAAIAAQAAAAEAAAATAAEAAQAAAAEAAAA=")
+
+[node name="DColumn" parent="Objects/Dynamic" index="0" instance=ExtResource("2_3wfh3")]
+position = Vector2(2700, 2300)
+CollisionColor = Color(0, 0.501961, 0.501961, 1)
+
+[node name="DColumn2" parent="Objects/Dynamic" index="1" instance=ExtResource("2_3wfh3")]
+position = Vector2(2700, 1120)
+CollisionColor = Color(0.501961, 0.501961, 0, 1)
+
+[node name="DColumn3" parent="Objects/Dynamic" index="2" instance=ExtResource("2_3wfh3")]
+position = Vector2(3900, 2100)
+CollisionColor = Color(0.501961, 0, 0.501961, 1)
+
+[node name="DColumn4" parent="Objects/Dynamic" index="3" instance=ExtResource("2_3wfh3")]
+position = Vector2(3900, 1100)
+CollisionColor = Color(0.501961, 0.501961, 0, 1)
+
+[node name="DColumn5" parent="Objects/Dynamic" index="4" instance=ExtResource("2_3wfh3")]
+position = Vector2(1700, 2360)
+CollisionColor = Color(0, 0.501961, 0.501961, 1)
+
+[node name="Platform" parent="Objects/Dynamic" index="5" instance=ExtResource("3_scovs")]
+position = Vector2(3500, 900)
+CollisionColor = Color(1, 0, 0, 1)
+
+[node name="Platform3" parent="Objects/Dynamic" index="6" instance=ExtResource("3_scovs")]
+position = Vector2(3500, 900)
+CollisionColor = Color(1, 0, 0, 1)
+
+[node name="Platform2" parent="Objects/Dynamic" index="7" instance=ExtResource("3_scovs")]
+position = Vector2(4300, 900)
+CollisionColor = Color(1, 0, 0, 1)
+
+[node name="Exit" parent="Objects/Interactables" index="0"]
+position = Vector2(4900, 1700)
+
+[node name="Bonfire" parent="Objects/Interactables" index="1" instance=ExtResource("4_fjs3t")]
+position = Vector2(1500, 1200)
+_flameColor = Color(0, 0, 1, 1)
+
+[node name="Bonfire2" parent="Objects/Interactables" index="2" instance=ExtResource("4_fjs3t")]
+position = Vector2(1100, 800)
+_flameColor = Color(0, 1, 0, 1)
+
+[node name="Bonfire3" parent="Objects/Interactables" index="3" instance=ExtResource("4_fjs3t")]
+position = Vector2(700, 1200)
+_flameColor = Color(1, 0, 0, 1)
+
+[node name="Bonfire4" parent="Objects/Interactables" index="4" instance=ExtResource("4_fjs3t")]
+position = Vector2(3100, 800)
+_flameColor = Color(1, 0, 0, 1)
+
+[node name="Bonfire5" parent="Objects/Interactables" index="5" instance=ExtResource("4_fjs3t")]
+position = Vector2(3100, 2000)
+_flameColor = Color(0, 0, 1, 1)
+
+[node name="Star" parent="Objects/Interactables" index="6" instance=ExtResource("5_scovs")]
+position = Vector2(1100, 2080)
+
+[node name="Player" parent="." index="2"]
+position = Vector2(150, 650)
